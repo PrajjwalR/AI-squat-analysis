@@ -7,6 +7,7 @@
 // In production it also serves the built frontend from dist/.
 import 'dotenv/config';
 import express, { type NextFunction, type Request, type Response } from 'express';
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,8 +16,11 @@ import { skillSchema, type Skill } from '../src/skill/schema';
 import { CoachError, coachRequestSchema, resolveCredentials, runCoach, serverCoachStatus } from './coach';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SKILL_YAML = path.join(root, 'skill/squat-standards.yaml');
-const SKILL_MD = path.join(root, 'skill/SKILL.md');
+// Locally the skill sits next to server/; in a bundled serverless function
+// (Vercel) the included files live under the working directory instead.
+const skillDir = [path.join(root, 'skill'), path.join(process.cwd(), 'skill')].find((d) => existsSync(path.join(d, 'squat-standards.yaml'))) ?? path.join(root, 'skill');
+const SKILL_YAML = path.join(skillDir, 'squat-standards.yaml');
+const SKILL_MD = path.join(skillDir, 'SKILL.md');
 
 export async function loadSkill(): Promise<{ yaml: string; skill: Skill }> {
   const yaml = await readFile(SKILL_YAML, 'utf8');

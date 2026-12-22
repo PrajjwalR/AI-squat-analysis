@@ -27,13 +27,26 @@ npm run dev          # web on http://localhost:5173, API on 127.0.0.1:8787
 
 **No key is needed to analyse videos.** Keys only enable the AI-written summary.
 
-### Production
+### Deploy on Vercel (recommended)
+
+The repo is Vercel-ready (`vercel.json` + `api/index.ts`): Vercel serves the built app, pose model
+and wasm from its CDN, and runs the Express API as one serverless function with the skill files
+bundled in.
+
+1. vercel.com → Add New → Project → import this GitHub repo (no settings to change).
+2. Optional: add `GEMINI_API_KEY` under Settings → Environment Variables, then redeploy.
+
+Every push to `main` redeploys. Editing `skill/squat-standards.yaml` and pushing changes the
+assessment on the live site. CLI alternative: `vercel login`, then `vercel --prod`.
+
+### Other hosts
 
 ```bash
 npm run build && npm start          # one Node process serves the app + API on $PORT (default 8787)
 # or
 docker build -t squat-check . && docker run -p 8787:8787 -e GEMINI_API_KEY=... squat-check
 ```
+`render.yaml` is included for Render as an alternative.
 
 Health check: `GET /api/health`. In production the server binds `0.0.0.0`, sets security headers,
 caches the model/wasm/assets long-term, and rate-limits the AI endpoint (10 requests/min per IP).
@@ -81,7 +94,7 @@ ResultsView     overlay on video, per-rep matrix, evidence   POST /api/coach →
 
 | Path | What it does |
 |---|---|
-| `skill/squat-standards.yaml` | The document-derived skill: criteria, citations, quotes, rule values, feedback. **Edit this to change the assessment.** |
+| `skill/squat-standards.yaml` | The document-derived skill: criteria, reference page numbers (1–35), sections, figures, verbatim quotes, rule values, feedback. **Edit this to change the assessment.** |
 | `skill/SKILL.md` | Instructions for the embedded AI coach. |
 | `src/analysis/` | Pure TypeScript: landmarks, rep detection, metrics, rule engine, orchestration (unit-tested). |
 | `src/pose/` | Browser video processing (MediaPipe) and the bar tracker. |

@@ -20,7 +20,8 @@
 #                  always shown to the user as app assumptions.
 #   feedback       what to tell the lifter, paraphrasing the document.
 #
-# Page numbers: `pages` uses the reference page numbering (1-35).
+# Page numbers: `pages` uses the reference page numbering (1-35 = combined PDF pages 4-38),
+# located by searching the extracted PDF text for each criterion's quoted passage.
 # ---------------------------------------------------------------------------
 
 skill: squat-standards
@@ -35,7 +36,7 @@ criteria:
     source:
       section: "Squat Depth – Safety and Importance"
       figures: ["Figure 2-1", "Figure 2-10"]
-      pages: []
+      pages: [2, 15, 17, 35]
     quote: >-
       Correctly is deep, with hips dropping below level with the top of the
       patellas. ... The B side of the plane formed by these two points [top of
@@ -73,7 +74,7 @@ criteria:
     source:
       section: "Loaded Human Movement"
       figures: ["Figure 2-3", "Figure 2-5", "Figure 2-22"]
-      pages: []
+      pages: [8, 9, 11, 32]
     quote: >-
       The lifter/barbell system will be in balance when it is directly over the
       middle of the foot ... "good technique" in barbell training is easily and
@@ -109,7 +110,7 @@ criteria:
     source:
       section: "Loaded Human Movement"
       figures: ["Figure 2-3"]
-      pages: []
+      pages: [6]
     quote: >-
       A straight vertical line is also the most efficient bar path for a barbell
       moving through space in a gravitational framework.
@@ -140,7 +141,7 @@ criteria:
     source:
       section: "Learning to Squat – Generating hip drive"
       figures: ["Figure 2-5", "Figure 2-13"]
-      pages: []
+      pages: [22, 32, 35]
     quote: >-
       Also notice that your back is inclined at about a 45-degree angle, not at
       all vertical. You may think it's vertical, but it won't be and it's not
@@ -177,7 +178,7 @@ criteria:
     source:
       section: "Learning to Squat – Generating hip drive"
       figures: ["Figure 2-13"]
-      pages: []
+      pages: [22]
     quote: >-
       The hips are back, the knees are just a little forward of the toes ...
       your knees are just a little in front of your toes.
@@ -212,7 +213,7 @@ criteria:
     source:
       section: "Learning to Squat – Generating hip drive"
       figures: ["Figure 2-14", "Figure 2-22"]
-      pages: []
+      pages: [22, 35]
     quote: >-
       Come up out of the bottom by driving your butt straight up in the air. Up,
       not forward. ... Hip drive: You will lift your chest instead of driving
@@ -247,7 +248,7 @@ criteria:
     source:
       section: "Adding the bar"
       figures: []
-      pages: []
+      pages: [16, 32]
     quote: >-
       Don't stop at the bottom. Just go down and immediately come back up,
       driving your butt straight up, not forward, out of the bottom.
@@ -276,7 +277,7 @@ criteria:
     source:
       section: "Learning to Squat – Generating hip drive"
       figures: ["Figure 2-13"]
-      pages: []
+      pages: [22, 24]
     quote: >-
       The feet are flat on the ground at the correct angle ... Your feet are
       flat on the floor ... Assume the bottom position with knees out, toes
@@ -307,7 +308,7 @@ criteria:
     source:
       section: "Learning to Squat – Generating hip drive"
       figures: ["Figure 2-15", "Figure 2-16"]
-      pages: []
+      pages: [24, 26, 35]
     quote: Look down at a spot on the floor about 4-5 feet in front of you.
     side_view: not_assessable
     reason: >-
@@ -320,7 +321,7 @@ criteria:
     source:
       section: "Learning to Squat – Generating hip drive"
       figures: ["Figure 2-12"]
-      pages: []
+      pages: [19]
     quote: >-
       The heels about shoulder width apart and the toes pointed out at about 30
       degrees.
@@ -332,7 +333,7 @@ criteria:
     source:
       section: "Learning to Squat"
       figures: ["Figure 2-13"]
-      pages: []
+      pages: [22, 35]
     quote: Your knees are shoved out to where they are in a parallel line with your feet.
     side_view: not_assessable
     reason: Knee tracking relative to the feet is a sideways movement and is invisible from a side view.
@@ -342,7 +343,7 @@ criteria:
     source:
       section: "Adding the bar"
       figures: ["Figure 2-19", "Figure 2-20"]
-      pages: []
+      pages: [29, 30, 35]
     quote: >-
       Place the bar in the correct position, just immediately under the bone you
       feel at the top of the shoulder blades – the spine of the scapula.
@@ -357,7 +358,7 @@ criteria:
     source:
       section: "Adding the bar"
       figures: ["Figure 2-17", "Figure 2-18"]
-      pages: []
+      pages: [28]
     quote: >-
       The thumbs should be placed on top of the bar so that the wrists can be
       held in a straight line with the forearms.
@@ -369,7 +370,7 @@ criteria:
     source:
       section: "Adding the bar"
       figures: ["Figure 2-21"]
-      pages: []
+      pages: [30, 31]
     quote: >-
       ALWAYS STEP BACK OUT OF THE RACK ... One step back out of the rack with
       good form is enough to clear the rack.
@@ -381,7 +382,7 @@ criteria:
     source:
       section: "Adding the bar"
       figures: []
-      pages: []
+      pages: [26, 27, 32]
     quote: Now, take a big breath and hold it, look down at a spot on the floor ... and squat.
     side_view: not_assessable
     reason: Breathing, muscle tension and setup choices are not visible in movement landmarks.

@@ -6,3 +6,4 @@ evidence/videos
 *.log
 public/wasm
 dev-fixtures
+.vercel

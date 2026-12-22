@@ -54,6 +54,10 @@ their length (some WebM) are handled. An error boundary catches rendering bugs.
 
 ### The skill
 
+Each criterion cites reference page numbers (1–35, i.e. PDF pages 4–38), found by searching the
+extracted PDF text for the criterion's quoted passage. All 15 quotes were checked to appear
+verbatim in the PDF.
+
 `skill/squat-standards.yaml` is the reusable, inspectable skill. Each criterion has its source
 section and figures, the quoted text, whether it can be assessed from a side view, the metric name,
 and the rule. Rule values are split into `document` (from the text) and `app_assumption` (our
@@ -98,7 +102,7 @@ of active build, excluding breaks. Update with the final figure after the common
 - **Per video:** $0 compute for analysis (it runs on the user's device). The optional AI coach is
   one Gemini Flash-Lite call (~8k input tokens, a few hundred output): a small fraction of a cent
   per video. Measured latency ~3.5 s (larger Gemini Flash models took ~36 s for the same quality).
-- **Hosting:** static files plus a tiny Node server; fits free tiers (e.g. Render, Fly).
+- **Hosting:** Vercel free tier (static CDN + one serverless function); Docker/Render as alternatives.
 
 ## Known limitations
 
